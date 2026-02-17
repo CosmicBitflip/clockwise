@@ -134,7 +134,16 @@ struct ClockwiseWebServer
       }  else if (key == ClockwiseParams::getInstance()->PREF_I2CSPEED) {
         ClockwiseParams::getInstance()->i2cSpeed = value.toInt();
       }  else if (key == ClockwiseParams::getInstance()->PREF_E_PIN) {
-        ClockwiseParams::getInstance()->E_pin = value.toInt();
+        ClockwiseParams::getInstance()->E_pin = value.toInt();      } else if (key == ClockwiseParams::getInstance()->PREF_PANEL_WIDTH) {
+        ClockwiseParams::getInstance()->panelWidth = value.toInt();
+      } else if (key == ClockwiseParams::getInstance()->PREF_PANEL_HEIGHT) {
+        ClockwiseParams::getInstance()->panelHeight = value.toInt();
+      } else if (key == ClockwiseParams::getInstance()->PREF_CHAIN_LENGTH) {
+        ClockwiseParams::getInstance()->chainLength = value.toInt();
+      } else if (key == ClockwiseParams::getInstance()->PREF_PANEL_CHAIN_TYPE) {
+        ClockwiseParams::getInstance()->panelChainType = value.toInt();
+      } else if (key == ClockwiseParams::getInstance()->PREF_SINGLE_SCAN) {
+        ClockwiseParams::getInstance()->single_scan = (value == "1");
       }
       ClockwiseParams::getInstance()->save();
       client.println("HTTP/1.0 204 No Content");
@@ -175,6 +184,11 @@ struct ClockwiseWebServer
     client.printf(HEADER_TEMPLATE_D, ClockwiseParams::getInstance()->PREF_DRIVER, ClockwiseParams::getInstance()->driver);
     client.printf(HEADER_TEMPLATE_D, ClockwiseParams::getInstance()->PREF_I2CSPEED, ClockwiseParams::getInstance()->i2cSpeed);
     client.printf(HEADER_TEMPLATE_D, ClockwiseParams::getInstance()->PREF_E_PIN, ClockwiseParams::getInstance()->E_pin);
+    client.printf(HEADER_TEMPLATE_D, ClockwiseParams::getInstance()->PREF_PANEL_WIDTH, ClockwiseParams::getInstance()->panelWidth);
+    client.printf(HEADER_TEMPLATE_D, ClockwiseParams::getInstance()->PREF_PANEL_HEIGHT, ClockwiseParams::getInstance()->panelHeight);
+    client.printf(HEADER_TEMPLATE_D, ClockwiseParams::getInstance()->PREF_CHAIN_LENGTH, ClockwiseParams::getInstance()->chainLength);
+    client.printf(HEADER_TEMPLATE_D, ClockwiseParams::getInstance()->PREF_PANEL_CHAIN_TYPE, ClockwiseParams::getInstance()->panelChainType);
+    client.printf(HEADER_TEMPLATE_D, ClockwiseParams::getInstance()->PREF_SINGLE_SCAN, ClockwiseParams::getInstance()->single_scan);
 
     client.printf(HEADER_TEMPLATE_S, "CW_FW_VERSION", CW_FW_VERSION);
     client.printf(HEADER_TEMPLATE_S, "CW_FW_NAME", CW_FW_NAME);

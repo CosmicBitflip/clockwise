@@ -19,7 +19,7 @@ struct Tile {
   }
 
   void fillRow(int y) {    
-    for (int xx = 0; xx < DISPLAY_WIDTH; xx += _width) {
+    for (int xx = 0; xx < Locator::getDisplay()->width(); xx += _width) {
       draw(xx, y);      
     }    
   }

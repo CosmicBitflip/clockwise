@@ -169,12 +169,62 @@ const char SETTINGS_PAGE[] PROGMEM = R""""(
           property: "i2cSpeed"
         },          
         {
+          title: "Panel Width",
+          description: "Width of each supported LED panel. Only 64px-wide panels are supported.",
+          formInput: "<select id='panelWidth' class='w3-select w3-light-grey' name='panelWidth'><option value='64'" + (settings.panelwidth == 64 ? " selected='selected'" : "") + ">64</option></select>",
+          icon: "fa-expand",
+          save: "updatePreference('panelWidth', panelWidth.value)",
+          property: "panelWidth"
+        },
+        {
+          title: "Panel Height",
+          description: "Supported panel heights: 32 or 64 pixels. Use 32 for 64x32 single-scan panels, 64 for 64x64 two-scan panels.",
+          formInput: "<select id='panelHeight' class='w3-select w3-light-grey' name='panelHeight'><option value='32'" + (settings.panelheight == 32 ? " selected='selected'" : "") + ">32</option><option value='64'" + (settings.panelheight == 64 ? " selected='selected'" : "") + ">64</option></select>",
+          icon: "fa-expand",
+          save: "updatePreference('panelHeight', panelHeight.value)",
+          property: "panelHeight"
+        },
+        {
+          title: "Chain Length",
+          description: "Number of panels stacked together. Use 1 for a single 64x64 panel, or 2 for two 64x32 single-scan panels stacked vertically.",
+          formInput: "<input id='chainLength' class='w3-input w3-light-grey' name='chainLength' type='number' min='1' max='2' value='" + settings.chainlength + "'>",
+          icon: "fa-link",
+          save: "updatePreference('chainLength', chainLength.value)",
+          property: "chainLength"
+        },
+        {
+          title: "Panel Chain Type",
+          description: "Choose how the panels are chained physically. Use Bottom-left up if one module is rotated 180 degrees compared to the other.",
+          formInput: "<select id='panelChainType' class='w3-select w3-light-grey' name='panelChainType'>" +
+            "<option value='0'" + (settings.panelchaintype == 0 ? " selected='selected'" : "") + ">None (single panel)</option>" +
+            "<option value='1'" + (settings.panelchaintype == 1 ? " selected='selected'" : "") + ">Top-left down</option>" +
+            "<option value='2'" + (settings.panelchaintype == 2 ? " selected='selected'" : "") + ">Top-right down</option>" +
+            "<option value='3'" + (settings.panelchaintype == 3 ? " selected='selected'" : "") + ">Bottom-left up</option>" +
+            "<option value='4'" + (settings.panelchaintype == 4 ? " selected='selected'" : "") + ">Bottom-right up</option>" +
+            "<option value='5'" + (settings.panelchaintype == 5 ? " selected='selected'" : "") + ">Top-left down zigzag</option>" +
+            "<option value='6'" + (settings.panelchaintype == 6 ? " selected='selected'" : "") + ">Top-right down zigzag</option>" +
+            "<option value='7'" + (settings.panelchaintype == 7 ? " selected='selected'" : "") + ">Bottom-right up zigzag</option>" +
+            "<option value='8'" + (settings.panelchaintype == 8 ? " selected='selected'" : "") + ">Bottom-left up zigzag</option>" +
+          "</select>",
+          icon: "fa-random",
+          save: "updatePreference('panelChainType', panelChainType.value)",
+          property: "panelChainType"
+        },
+        {
           title: "E Pin",
           description: "E pin is Address Line E used for 64-row LED panels to select specific rows (default: 18).",
           formInput: "<input id='E_pin' class='w3-input w3-light-grey' name='E_pin' type='number' min='0' max='32' value='" + settings.e_pin + "'>",
           icon: "fa-microchip",
           save: "updatePreference('E_pin', E_pin.value)",
           property: "E_pin"
+        },
+        {
+          title: "Single Scan",
+          description: "Enable single scan mode for 64-row LED panels (default: false).",
+          formInput: "<input class='w3-check' type='checkbox' id='singleScan' " + (settings.singlescan == '1' ? "checked" : "") + "><label for='singleScan'> Yep</label>",
+          icon: "fa-microchip",
+          save: "updatePreference('singleScan', Number(singleScan.checked))",
+          property: "singleScan"
         }        
       ];
 

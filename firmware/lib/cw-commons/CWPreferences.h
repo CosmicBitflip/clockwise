@@ -28,7 +28,12 @@ struct ClockwiseParams
     const char* const PREF_DISPLAY_ROTATION = "displayRotation";
     const char* const PREF_DRIVER = "driver";
     const char* const PREF_I2CSPEED = "i2cSpeed";
-    const char* const PREF_E_PIN = "E_pin";    
+    const char* const PREF_E_PIN = "E_pin";
+    const char* const PREF_PANEL_WIDTH = "panelWidth";
+    const char* const PREF_PANEL_HEIGHT = "panelHeight";
+    const char* const PREF_CHAIN_LENGTH = "chainLength";
+    const char* const PREF_PANEL_CHAIN_TYPE = "panelChainType";
+    const char* const PREF_SINGLE_SCAN = "singleScan";    
 
     bool swapBlueGreen;
     bool swapBlueRed;
@@ -47,7 +52,12 @@ struct ClockwiseParams
     uint8_t displayRotation;
     uint8_t driver;
     uint32_t i2cSpeed;
-    uint8_t E_pin; 
+    uint8_t E_pin;
+    uint16_t panelWidth;
+    uint16_t panelHeight;
+    uint8_t chainLength;
+    uint8_t panelChainType;
+    bool single_scan; 
 
     ClockwiseParams() {
         preferences.begin("clockwise", false); 
@@ -80,6 +90,11 @@ struct ClockwiseParams
         preferences.putUInt(PREF_DRIVER, driver);
         preferences.putUInt(PREF_I2CSPEED, i2cSpeed);
         preferences.putUInt(PREF_E_PIN, E_pin);
+        preferences.putUInt(PREF_PANEL_WIDTH, panelWidth);
+        preferences.putUInt(PREF_PANEL_HEIGHT, panelHeight);
+        preferences.putUInt(PREF_CHAIN_LENGTH, chainLength);
+        preferences.putUInt(PREF_PANEL_CHAIN_TYPE, panelChainType);
+        preferences.putBool(PREF_SINGLE_SCAN, single_scan);
     }
 
     void load()
@@ -101,7 +116,12 @@ struct ClockwiseParams
         displayRotation = preferences.getUInt(PREF_DISPLAY_ROTATION, 0);
         driver = preferences.getUInt(PREF_DRIVER, 0);
         i2cSpeed = preferences.getUInt(PREF_I2CSPEED, (uint32_t)8000000);
-        E_pin = preferences.getUInt(PREF_E_PIN, 18);
+        E_pin = preferences.getUInt(PREF_E_PIN, 32);
+        panelWidth = preferences.getUInt(PREF_PANEL_WIDTH, 64);
+        panelHeight = preferences.getUInt(PREF_PANEL_HEIGHT, 64);
+        chainLength = preferences.getUInt(PREF_CHAIN_LENGTH, 1);
+        panelChainType = preferences.getUInt(PREF_PANEL_CHAIN_TYPE, 0);
+        single_scan = preferences.getBool(PREF_SINGLE_SCAN, false);
     }
 
 };
